@@ -1,9 +1,10 @@
 #!/usr/bin/env bash
 SUB="components"
 ROOT="$(cd "$(git rev-parse --show-toplevel)/.." && pwd)"
+APPS_DIR="$ROOT/apps"
 APPS=(rig-looper rig-meter rig-midimon rig-template)
 for app in "${APPS[@]}"; do
-  dir="$ROOT/$app"
+  dir="$APPS_DIR/$app"
   [ -d "$dir" ] || continue
   if [ -L "$dir/$SUB" ]; then
     echo "$app/$SUB is a dev symlink; skipping"
